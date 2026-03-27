@@ -65,13 +65,10 @@ a {
 }
 
 .container {
-    max-width: 1440px;
-    padding-left: 156px;
-    padding-right: 156px;
+    max-width: 100vw;
 }
 
-/* Responsive adjustments for tablets */
-@media screen and (max-width: 1200px) {
+@media screen and (min-width: 768px) {
     .container {
         max-width: 768px;
         padding-left: 16px;
@@ -79,19 +76,35 @@ a {
     }
 }
 
-/* Responsive adjustments for mobile devices */
-@media screen and (max-width: 768px) {
+@media screen and (min-width: 1200px) {
     .container {
+        max-width: 1440px;
+        padding-left: 156px;
+        padding-right: 156px;
     }
 }
 
+/* #region header */
+
 .header .container {
-    padding-top: 24px;
-    padding-bottom: 24px;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
+}
+
+.header {
+    border-bottom: 1px solid #e7e9fc;
+    box-shadow: 0px 1px 6px rgba(46, 47, 66, 0.08),
+        0px 1px 1px rgba(46, 47, 66, 0.16),
+        0px 2px 1px rgba(46, 47, 66, 0.08);
+}
+
+.page-nav {
+    display: flex;
+    align-items: center; 
+    flex-direction: row;
 }
 
 .brand {
@@ -104,39 +117,42 @@ a {
     letter-spacing: 0.03em;
     vertical-align: middle;
     text-transform: uppercase;
-    margin-right: 76px;
+    margin: 16px;
     display: inline-block;
 }
 
-.header {
-    border-bottom: 1px solid #e7e9fc;
-    box-shadow: 0px 1px 6px rgba(46, 47, 66, 0.08),
-        0px 1px 1px rgba(46, 47, 66, 0.16),
-        0px 2px 1px rgba(46, 47, 66, 0.08);
+.header .container .nav-menu,
+.header .container .address {
+    display: none;
 }
 
-.page-nav, .address {
-    display: flex;
-    align-items: center; 
-    flex-direction: row;
+.header-menu-button {
+    display: block;
+    background-color: inherit;
+    pointer-events: auto;
 }
 
-.page-nav ul, .address ul {
-    gap: 40px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+@media screen and (min-width: 768px) {
+    .header .container .nav-menu,
+    .header .container .address {
+        display: flex;
+    }
+
+    .header-menu-button {
+        display: none;
+        pointer-events: none;
+    }
 }
 
 .nav-menu {
+    gap: 40px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: stretch;
-    gap: 40px;
 }
 
-.nav-menu .link {
+.nav-el {
     display: block;
     padding: 24px 0;
     color: var(--navy-blue);
@@ -149,46 +165,167 @@ a {
     transition: color var(--transition-settings);
 }
 
-.nav-menu .link.current {
-  position: relative;
-  color: #404bbf;
+.nav-el.current {
+    position: relative;
+    color: var(--ocean);
 }
 
-.nav-menu .link.current::after {
-  content: '';
-
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-
-  width: 100%;
-  height: 4px;
-  border-radius: 2px;
-
-  background-color: #404bbf;
+.nav-el.current::after {
+    content: '';
+    
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    
+    background-color: var(--ocean);
 }
 
-.nav-menu .link:hover,
-.nav-menu .link:focus {
-    color: #404bbf;
+.nav-el:hover,
+.nav-el:focus {
+    color: var(--ocean);
 }
 
 .address {
     font-style: normal;
 }
 
-.address .address-el {
+.address-list {
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    row-gap: 12px;
+    max-height: 72px;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: 0.04em;
+}
+
+@media screen and (min-width: 1200px) {
+    .address-list {
+        padding: 24px 0;
+        gap: 40px;
+        
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: stretch;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.02em;
+    }
+}
+
+.address-el {
     color: #434455;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 24px;
-    letter-spacing: 0.02em;
     transition: color var(--transition-settings);
 }
 
-.address .address-el:hover,
-.address .address-el:focus {
-    color: #404bbf;
+.address-el:hover,
+.address-el:focus {
+    color: var(--ocean);
+}
+
+.modal-side-menu-overlay {
+    background-color: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity var(--transition-settings), visibility var(--transition-settings);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-side-menu-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 100;
+}
+
+.modal-side-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    padding: 72px 16px 40px 16px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.close-modal-side-menu-button {
+    position: absolute;
+    z-index: 101;
+    top: 24px;
+    right: 24px;
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background-color: var(--cornflower);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    transition: background-color var(--transition-settings);
+}
+
+.close-modal-side-menu-button .icon {
+    fill: var(--navy-blue);
+    transition: fill var(--transition-settings);
+}
+
+.modal-side-menu .nav-menu,
+.modal-side-menu .address-list {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.modal-side-menu .social-links {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-side-menu .nav-el {
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 40px;
+    letter-spacing: 0.02em;
+    padding: 0;
+}
+
+.modal-side-menu .nav-el::after {
+    display: none;
+}
+
+.modal-side-menu .address-list {
+    padding: 0;
+    margin-top: 48px;
+    margin-bottom: 48px;
+}
+
+.modal-side-menu .address-list li:first-child a {
+    color: var(--iris);
+}
+
+.modal-side-menu .address-el {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0.02em;
 }
 
 .features-section, .team-section, .portfolio-section {
@@ -367,7 +504,7 @@ button {
 
 .button:hover,
 .button:focus {
-    background-color: #404bbf;
+    background-color: var(--ocean);
 }
 
 .footer {
@@ -443,7 +580,7 @@ button {
 
 .team-section .social-links .link:hover,
 .team-section .social-links .link:focus {
-    background-color: #404bbf;
+    background-color: var(--ocean);
 }
 
 .footer .social-links .link:hover,

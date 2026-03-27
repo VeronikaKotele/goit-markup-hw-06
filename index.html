@@ -18,17 +18,74 @@
         <nav class="page-nav">
           <a href="./index.html" class="brand">Web<span style="color: #2e2f42;">Studio</span></a>
           <ul class="nav-menu">
-            <li><a class="link current" href="./index.html">Studio</a></li>
-            <li><a class="link" href="">Portfolio</a></li>
-            <li><a class="link" href="">Contacts</a></li>
+            <li><a class="nav-el current" href="./index.html">Studio</a></li>
+            <li><a class="nav-el" href="">Portfolio</a></li>
+            <li><a class="nav-el" href="">Contacts</a></li>
           </ul>
         </nav>
         <address class="address">
-          <ul class="nav-menu">
+          <ul class="address-list">
             <li><a href="mailto:info@devstudio.com" class="address-el">info@devstudio.com</a></li>
             <li><a href="tel:+110001111111" class="address-el">+11 (000) 111-11-11</a></li>
           </ul>
         </address>
+        <button type="button" class="header-menu-button" open-modal-side-menu>
+          <svg class="header-menu-icon" width="24" height="24">
+            <use href="./images/icons.svg#menu"></use>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-side-menu-overlay" modal-side-menu>
+        <div class="modal-side-menu">
+          <button class="close-modal-side-menu-button" close-modal-side-menu>
+            <svg class="icon" width="8" height="8">
+              <use href="./images/icons.svg#close"></use>
+            </svg>
+          </button>
+          <div class="nav-wrapper">
+            <ul class="nav-menu">
+              <li><a class="nav-el current" href="./index.html">Studio</a></li>
+              <li><a class="nav-el" href="">Portfolio</a></li>
+              <li><a class="nav-el" href="">Contacts</a></li>
+            </ul>
+          </div>
+          <div class="contacts-wrapper">
+            <ul class="address-list">
+              <li><a href="mailto:info@devstudio.com" class="address-el">info@devstudio.com</a></li>
+              <li><a href="tel:+110001111111" class="address-el">+11 (000) 111-11-11</a></li>
+            </ul>
+            <ul class="social-links">
+              <li class="social-link">
+                <a href="" class="link">
+                  <svg class="social-icon" width="24" height="24">
+                    <use href="./images/icons.svg#instagram"></use>
+                  </svg>
+                </a>
+              </li>
+              <li class="social-link">
+                <a href="" class="link">
+                  <svg class="social-icon" width="24" height="24">
+                    <use href="./images/icons.svg#twitter"></use>
+                  </svg>
+                </a>
+              </li>
+              <li class="social-link">
+                <a href="" class="link">
+                  <svg class="social-icon" width="24" height="24">
+                    <use href="./images/icons.svg#facebook"></use>
+                  </svg>
+                </a>
+              </li>
+              <li class="social-link">
+                <a href="" class="link">
+                  <svg class="social-icon" width="24" height="24">
+                    <use href="./images/icons.svg#linkedin"></use>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </header>
     <main>
@@ -443,5 +500,6 @@
         </form>
       </div>
     </div>
+  <script src="js/main.js"></script>
   </body>
 </html>
