@@ -131,7 +131,7 @@ input, textarea {
 
 /* #endregion reset */
 
-/* #region reused-components */
+/* #region global-applicable */
 .container {
     max-width: 320px;
     padding: 0 16px;
@@ -164,6 +164,34 @@ input, textarea {
     overflow: hidden;
 }
 
+.overlay-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  transition: transform var(--transition-settings);
+  background-color: var(--iris);
+  color: var(--cloud);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  padding: 40px 32px;
+  width: 100%;
+  height: 100%;
+  transform: translateY(100%);
+}
+
+.portfolio-section .card:hover .overlay,
+.portfolio-section .card:focus .overlay,
+.portfolio-section .card:active .overlay {
+  transform: translateY(0%);
+}
+
+/* #endregion global-applicable */
+
 /* #region social-links */
 .social-links {
     display: flex;
@@ -172,12 +200,6 @@ input, textarea {
     flex-wrap: nowrap;
     /* gap: to be defined */
 }
-/* 
-
-.footer .social-links {
-    gap: 16px;
-}
- */
 
 .social-links .link {
     display: flex;
@@ -200,7 +222,7 @@ input, textarea {
 }
 /* #endregion social-links */
 
-/* #region card-set*/
+/* #region card-set */
 .card-set {
     display: flex;
     flex-direction: row;
@@ -241,7 +263,6 @@ input, textarea {
     color: #434455;
 }
 /* #endregion card-set */
-/* #endregion reused-components */
 
 /* #region header */
 .header .container {
@@ -635,6 +656,21 @@ input, textarea {
     row-gap: 48px;
 }
 
+.portfolio-section .card {
+    flex-basis: 100%;
+    box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.08);
+}
+@media screen and (min-width: 768px) {
+    .portfolio-section .card {
+        flex-basis: calc((100% - 24px) / 2);
+    }
+}
+@media screen and (min-width: 1440px) {
+    .portfolio-section .card {
+        flex-basis: calc((100% - 2*24px) / 3);
+    }
+}
+
 .portfolio-section .card-content {
     padding: 32px 16px;
     border-top: none;
@@ -644,13 +680,13 @@ input, textarea {
     flex-wrap: wrap;
     row-gap: 48px;
 }
-
-.portfolio-section .card {
-    flex-basis: calc((100% - 2*24px) / 3);
-    box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.08);
-}
 /* #endregion portfolio-section */
 
-/* #region a */
+/* #region footer */
+.footer .social-links {
+    gap: 16px;
+}
+/* #endregion footer */
 
+/* #region a */
 /* #endregion a */
