@@ -79,6 +79,15 @@ main {
     flex-grow: 1;
 }
 
+section {
+    padding: 96px 0;
+}
+@media screen and (min-width: 1440px) {
+    section {
+        padding: 120px 0;
+    }
+}
+
 h1, h2, h3, h4, h5, h6, p, ol, ul, li {
     margin: 0;
 }
@@ -168,10 +177,7 @@ input, textarea {
 .footer .social-links {
     gap: 16px;
 }
-
-.card .social-links {
-    gap: 24px;
-} */
+ */
 
 .social-links .link {
     display: flex;
@@ -198,7 +204,7 @@ input, textarea {
 .card-set {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: center;
     align-items: stretch;
     flex-wrap: wrap;
     column-gap: 24px;
@@ -208,8 +214,6 @@ input, textarea {
 .card {
     background-color: #FFFFFF;
     border: 1px solid #E7E9FC;
-    flex-grow: 1;
-    /* flex-basis: to be defined */
     transition: box-shadow var(--transition-settings);
 }
 
@@ -501,7 +505,6 @@ input, textarea {
         padding: 112px 0;
     }
 }
-
 @media screen and (min-width: 1440px) {
     .hero-section {
         padding: 188px 0;
@@ -529,15 +532,6 @@ input, textarea {
 /* #endregion hero-section */
 
 /* #region features-section */
-.features-section {
-    padding: 96px 0;
-}
-@media screen and (min-width: 1440px) {
-    .features-section {
-        padding-top: 120px 0;
-    }
-}
-
 .features-section .card {
     border: none;
     flex-basis: 100%;
@@ -607,3 +601,56 @@ input, textarea {
     }
 }
 /* #endregion features-section */
+
+/* #region team-section */
+.team-section {
+    background-color: var(--cloud);
+}
+
+.team-section .card {
+    width: 264px;
+}
+
+.team-section .card-content {
+    align-items: center;
+    padding: 32px 0;
+}
+
+.team-section .card-text {
+    margin-bottom: 8px;
+}
+
+.team-section .card {
+    border-radius: 0px 0px 4px 4px;
+    box-shadow: 0px 1px 6px rgba(46, 47, 66, 0.08), 0px 1px 1px rgba(46, 47, 66, 0.16), 0px 2px 1px rgba(46, 47, 66, 0.08);
+}
+
+.team-section .card .social-links {
+    gap: 24px;
+}
+/* #endregion team-section */
+
+/* #region portfolio-section */
+.portfolio-section .card-set {
+    row-gap: 48px;
+}
+
+.portfolio-section .card-content {
+    padding: 32px 16px;
+    border-top: none;
+}
+
+.portfolio-section .card-set {
+    flex-wrap: wrap;
+    row-gap: 48px;
+}
+
+.portfolio-section .card {
+    flex-basis: calc((100% - 2*24px) / 3);
+    box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.08);
+}
+/* #endregion portfolio-section */
+
+/* #region a */
+
+/* #endregion a */
