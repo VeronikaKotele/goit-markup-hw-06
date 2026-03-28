@@ -95,7 +95,7 @@
           <h1 class="title">
             Effective Solutions <br>for Your Business
           </h1>
-          <button type="button" class="order-service-button">Order Service</button>
+          <button type="button" class="order-service-button" open-modal-form-button>Order Service</button>
         </div>
       </section>
 
@@ -442,9 +442,9 @@
         </div>
       </div>
     </footer>
-    <div class=" hidden modal-overlay is-open-">
+    <div class="modal-overlay" modal-form>
       <div class="modal">
-        <button type="button" class="modal-close-button">
+        <button type="button" class="modal-close-button" close-modal-form-button>
           <svg width="8" height="8" class="modal-close-icon">
             <use href="./images/icons.svg#close"></use>
           </svg>
@@ -485,7 +485,7 @@
             <textarea id="user-comment" name="user-comment" class="modal-input comment" placeholder="Text input"></textarea>
           </div>
           <div class="modal-form-consent-wrapper">
-            <input type="checkbox" id="user-privacy" name="user-privacy" value="true" class="modal-checkbox">
+            <input type="checkbox" id="user-privacy" name="user-privacy" value="true" class="modal-checkbox visually-hidden">
             <label for="user-privacy" class="modal-user-privacy">
               <span class="modal-user-privacy-checkbox">
                 <svg width="10" height="8" class="modal-user-privacy-icon">
